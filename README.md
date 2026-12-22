@@ -111,7 +111,7 @@ Conformément à la licence **CC BY-SA 4.0** :
 - les fichiers dérivés sont distribués sous la même licence **CC BY-SA 4.0** ;
 - toute redistribution ou adaptation doit conserver cette attribution et cette licence.
 
-L'ensemble du projet (code et données) est distribué sous **CC BY-SA 4.0**.
+L'ensemble du projet (code et données) est distribué sous **CC BY-SA 4.0**. Le texte complet de la licence se trouve dans le fichier [`LICENSE`](LICENSE).
 
 ### Dungeon Crawl Classics
 
