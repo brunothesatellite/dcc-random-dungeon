@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DCC Solo Dungeon Crawler</title>
+  <style>
+    :root {
+      --bg-dark: #12100e;
+      --bg-card: #1c1915;
+      --bg-panel: #25201b;
+      --border: #4a3f32;
+      --gold: #d4af37;
+      --blood: #a82424;
+      --blood-hover: #c92c2c;
+      --text-main: #e6dec8;
+      --text-muted: #9e937d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Georgia', 'Times New Roman', serif;
+      line-height: 1.5;
+      padding: 20px;
+      background-image: radial-gradient(circle at top, #1f1a14 0%, #0d0b09 100%);
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1050px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: var(--gold);
+      font-size: 2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    }
+
+    .subtitle { color: var(--text-muted); font-style: italic; font-size: 0.95rem; }
+
+    .top-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    .panel h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    label { font-size: 0.9rem; color: var(--text-muted); }
+
+    select, input[type="number"] {
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    button {
+      background: var(--bg-panel);
+      color: var(--text-main);
+      border: 1px solid var(--gold);
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+      transition: all 0.15s ease;
+    }
+
+    button:hover { background: var(--gold); color: #12100e; }
+
+    button.primary {
+      background: var(--blood);
+      border-color: #e04848;
+      color: #fff;
+      font-size: 1.05rem;
+      padding: 12px 20px;
+      width: 100%;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    button.primary:hover {
+      background: var(--blood-hover);
+      box-shadow: 0 0 12px rgba(201, 44, 44, 0.5);
+    }
+
+    .tracker-stats {
+      display: flex;
+      justify-content: space-between;
+      background: var(--bg-panel);
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    .tracker-stats span strong { color: var(--gold); }
+    .torch-out { color: #ff5555 !important; font-weight: bold; }
+
+    .oracle-output {
+      margin-top: 8px;
+      padding: 8px;
+      background: var(--bg-panel);
+      border-left: 3px solid var(--gold);
+      font-size: 0.9rem;
+      min-height: 38px;
+    }
+
+    .room-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .room-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .room-title { font-size: 1.5rem; color: var(--gold); }
+
+    .room-atmosphere {
+      font-style: italic;
+      color: #b8ad96;
+      background: var(--bg-panel);
+      padding: 6px 12px;
+      border-radius: 4px;
+      border-left: 3px solid #6b5b45;
+      margin-bottom: 18px;
+    }
+
+    .section-block { margin-bottom: 18px; }
+
+    .section-block h3 {
+      font-size: 1.05rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .item-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 12px 15px;
+      margin-bottom: 10px;
+    }
+
+    .item-box.danger { border-left: 4px solid var(--blood); }
+    .item-box.treasure { border-left: 4px solid var(--gold); }
+    .item-box.special { border-left: 4px solid #5c85ad; }
+
+    .statblock {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.92rem;
+    }
+
+    .statblock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 6px;
+      margin: 6px 0;
+      background: #171411;
+      padding: 8px;
+      border-radius: 4px;
+    }
+
+    .statblock-special { color: #d9c5a0; font-style: italic; margin-top: 4px; }
+
+    .exits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .exit-badge {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 4px;
+    }
+
+    .exit-dir { font-weight: bold; color: var(--gold); text-transform: uppercase; }
+    .trap-alert { color: #ff6b6b; font-size: 0.88rem; margin-top: 5px; display: block; }
+
+    .history-log { max-height: 220px; overflow-y: auto; font-size: 0.88rem; color: var(--text-muted); }
+    .history-entry { padding: 6px 0; border-bottom: 1px solid #2b251e; }
+
+    .btn-loot {
+      margin-top: 8px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+    }
+
+    .victory-loot {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #171411;
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+      font-size: 0.92rem;
+    }
+
+    .rules-note {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .exit-hint { color: var(--gold); font-size: 0.88rem; margin-top: 5px; display: block; }
+    .trap-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .trap-actions button,
+    .btn-take-exit,
+    .btn-search-walls,
+    .btn-secret-passage {
+      margin-top: 6px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+    .trap-result,
+    .secret-result { margin-top: 8px; font-size: 0.9rem; }
+    .trap-result:empty,
+    .secret-result:empty { display: none; }
+    .reaction-note {
+      color: #b8ad96;
+      font-style: italic;
+      margin-top: 6px;
+      font-size: 0.9rem;
+    }
+    #wanderingOutput { margin-top: 10px; }
+    #wanderingOutput:empty { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Dungeon Crawl Classics — Solo</h1>
+    <div class="subtitle">Générateur procédural de donjon • Groupe de 4 aventuriers</div>
+  </header>
+
+  <div class="top-bar">
+    <div class="panel">
+      <h2>1. Groupe & Donjon</h2>
+      <div class="controls-row">
+        <label for="partyLevel">Niveau :</label>
+        <select id="partyLevel">
+          <option value="1" selected>Niveau 1</option>
+          <option value="2">Niveau 2</option>
+          <option value="3">Niveau 3</option>
+          <option value="4">Niveau 4</option>
+          <option value="5">Niveau 5</option>
+          <option value="6">Niveau 6</option>
+          <option value="7">Niveau 7</option>
+          <option value="8">Niveau 8</option>
+          <option value="9">Niveau 9</option>
+        </select>
+
+        <label for="partySize">PJ :</label>
+        <input type="number" id="partySize" value="4" min="1" max="8" style="width: 60px;">
+      </div>
+      <div class="controls-row">
+        <label for="dungeonDepth">Profondeur :</label>
+        <select id="dungeonDepth" style="flex: 1;">
+          <option value="short" selected>Court (6–8 salles)</option>
+          <option value="medium">Moyen (9–11 salles)</option>
+          <option value="long">Grand (12–15 salles)</option>
+        </select>
+      </div>
+      <button id="btnGenDungeon" style="width: 100%; margin-bottom: 8px;">Générer l'enveloppe du donjon</button>
+      <div id="dungeonHeaderOutput" class="oracle-output">Aucun donjon généré.</div>
+      <div id="depthProgress" class="oracle-output" style="margin-top: 8px;">Profondeur cible : non définie (générez l'enveloppe du donjon).</div>
+    </div>
+
+    <div class="panel">
+      <h2>2. Temps, Lumière & Tension</h2>
+      <div class="tracker-stats">
+        <span>Tour : <strong id="turnCount">0</strong> (<span id="timeCount">0 min</span>)</span>
+        <span>Lumière : <strong id="lightCount">6</strong> tours</span>
+      </div>
+      <div class="controls-row">
+        <button id="btnAddTurn">+1 Tour (Fouille)</button>
+        <button id="btnNewTorch">Nouvelle Torche (6)</button>
+        <button id="btnNewLantern">Lanterne (24)</button>
+      </div>
+      <div class="controls-row">
+        <button id="btnTensionRoll" style="width: 100%;">Jet de Tension (1d6)</button>
+      </div>
+      <div id="tensionOutput" class="oracle-output">1 = Rencontre errante • 2 = Bruit inquiétant</div>
+      <div id="wanderingOutput"></div>
+      <div class="rules-note">
+        ⏱️ Jet de tension tous les 2 tours ou après un combat bruyant. Sur 1 : rencontre errante de la profondeur du groupe (générée ci-dessus).
+        Sans lumière : −1d sur la chaîne de dés (d20 → d16) et le Voleur ne peut plus chercher de pièges.
+        Pas de repos long dans le donjon : sorts perdus, Chance brûlée et Désaveu ne reviennent qu'à la surface.
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>3. Oracle Solo (1d20)</h2>
+      <div class="controls-row">
+        <label for="oracleMod">Probabilité :</label>
+        <select id="oracleMod" style="flex: 1;">
+          <option value="-4">Très improbable (-4)</option>
+          <option value="-2">Improbable (-2)</option>
+          <option value="0" selected>50 / 50 (0)</option>
+          <option value="2">Probable (+2)</option>
+          <option value="4">Très probable (+4)</option>
+        </select>
+      </div>
+      <button id="btnOracle" style="width: 100%;">Interroger le Destin</button>
+      <div id="oracleOutput" class="oracle-output">Posez une question fermée et cliquez...</div>
+    </div>
+  </div>
+
+  <div style="margin-bottom: 20px;">
+    <button id="btnNextRoom" class="primary">⚔️ Ouvrir la porte suivante (Générer Salle / Couloir)</button>
+  </div>
+
+  <div id="roomDisplay" class="room-card" style="display: none;"></div>
+
+  <div class="panel">
+    <h2>Journal d'exploration</h2>
+    <div id="historyLog" class="history-log">
+      <div class="history-entry">En attente de l'entrée dans le donjon...</div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initData, rollDice, rollOnTable, generateNextRoom, rollTreasure, rollEncounter } from './script.js';
+
+  let dataReady = false;
+  try {
+    await initData();
+    dataReady = true;
+  } catch (err) {
+    console.error(err);
+    document.getElementById('dungeonHeaderOutput').innerHTML =
+      `<span style="color:#ff6b6b;">⚠️ Erreur de chargement des données : ${err.message}</span>`;
+  }
+
+  let turn = 0;
+  let light = 6;
+  let roomNumber = 0;
+  let targetDepth = null;
+  let targetLabel = '';
+
+  const OPPOSITE = { Nord: 'Sud', Sud: 'Nord', Est: 'Ouest', Ouest: 'Est' };
+  const PASSIVE_REACTIONS = ['Effrayé', 'Amical', 'Neutre'];
+  const DEPTH_RANGES = {
+    short: { label: 'Court', min: 6, max: 8 },
+    medium: { label: 'Moyen', min: 9, max: 11 },
+    long: { label: 'Grand', min: 12, max: 15 }
+  };
+  const NO_WAY_OUT = 'Aucune issue (possible porte secrète)';
+
+  const escAttr = v => String(v)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  function updateTrackerUI() {
+    document.getElementById('turnCount').textContent = turn;
+    document.getElementById('timeCount').textContent = `${turn * 10} min`;
+    const lightEl = document.getElementById('lightCount');
+    lightEl.textContent = light > 0 ? light : 'ÉTEINTE (-1d chaîne !)';
+    lightEl.className = light <= 1 ? 'torch-out' : '';
+  }
+
+  function advanceTurn(amount = 1) {
+    turn += amount;
+    light = Math.max(0, light - amount);
+    updateTrackerUI();
+  }
+
+  function logHistory(text) {
+    const log = document.getElementById('historyLog');
+    const div = document.createElement('div');
+    div.className = 'history-entry';
+    const strong = document.createElement('strong');
+    strong.textContent = `[Tour ${turn}]`;
+    div.append(strong, ` ${text}`);
+    log.prepend(div);
+  }
+
+  function requireData() {
+    if (!dataReady) {
+      alert("Les données JSON n'ont pas pu être chargées. Lancez le site avec start.cmd (serveur local).");
+      return false;
+    }
+    return true;
+  }
+
+  function runSafely(fn) {
+    try {
+      fn();
+    } catch (err) {
+      console.error(err);
+      alert(`Erreur : ${err.message}`);
+    }
+  }
+
+  function readParty() {
+    const level = parseInt(document.getElementById('partyLevel').value, 10) || 1;
+    let size = parseInt(document.getElementById('partySize').value, 10);
+    if (!Number.isFinite(size)) size = 4;
+    size = Math.min(8, Math.max(1, size));
+    document.getElementById('partySize').value = size;
+    return { level, size };
+  }
+
+  function updateDepthUI() {
+    const el = document.getElementById('depthProgress');
+    if (!el) return;
+    if (targetDepth === null) {
+      el.textContent = "Profondeur cible : non définie (générez l'enveloppe du donjon).";
+      return;
+    }
+    if (roomNumber === 0) {
+      el.textContent = `Profondeur cible : ${targetDepth} salles (donjon ${targetLabel.toLowerCase()}).`;
+    } else if (roomNumber < targetDepth) {
+      el.textContent = `Profondeur explorée : ${roomNumber} / ${targetDepth} salles.`;
+    } else if (roomNumber === targetDepth) {
+      el.textContent = `Profondeur cible atteinte : ${roomNumber} / ${targetDepth} salles — la salle du Boss peut suivre.`;
+    } else {
+      el.textContent = `Profondeur cible dépassée : ${roomNumber} salles (cible ${targetDepth}).`;
+    }
+  }
+
+  function resetExploration() {
+    turn = 0;
+    light = 6;
+    roomNumber = 0;
+    targetDepth = null;
+    targetLabel = '';
+    updateTrackerUI();
+
+    const display = document.getElementById('roomDisplay');
+    display.style.display = 'none';
+    display.innerHTML = '';
+    document.getElementById('wanderingOutput').innerHTML = '';
+    document.getElementById('historyLog').innerHTML =
+      `<div class="history-entry">En attente de l'entrée dans le donjon...</div>`;
+    document.getElementById('tensionOutput').textContent = '1 = Rencontre errante • 2 = Bruit inquiétant';
+    document.getElementById('oracleOutput').textContent = 'Posez une question fermée et cliquez...';
+    updateDepthUI();
+  }
+
+  function renderEncounterBox(c, level) {
+    const m = c.monster;
+    const fmt = v => (v >= 0 ? `+${v}` : `${v}`);
+    const passiveNote = PASSIVE_REACTIONS.includes(c.reaction)
+      ? `<div class="reaction-note">🤝 N'attaque pas à vue : négociation, corruption ou contournement possible.</div>`
+      : '';
+    return `<div class="item-box danger">
+      <strong>⚔️ Rencontre : ${c.count}x ${m.name_fr}</strong> (${c.category}) — Attitude : <strong>${c.reaction}</strong>
+      <div class="statblock">
+        <div class="statblock-grid">
+          <div><strong>Init :</strong> ${fmt(m.init)}</div>
+          <div><strong>Attaque :</strong> ${m.atk}</div>
+          <div><strong>CA :</strong> ${m.ac}</div>
+          <div><strong>DV :</strong> ${m.hd}</div>
+          <div><strong>Mvt :</strong> ${m.mv}</div>
+          <div><strong>Action :</strong> ${m.act}</div>
+          <div><strong>JS :</strong> Vig ${fmt(m.sv.fort)} / Réf ${fmt(m.sv.ref)} / Vol ${fmt(m.sv.will)}</div>
+          <div><strong>Align :</strong> ${m.al}</div>
+        </div>
+        <div class="statblock-special">Spécial : ${m.special}</div>
+      </div>
+      ${passiveNote}
+      <button type="button" class="btn-loot" data-level="${level}">🎁 Butin de victoire</button>
+    </div>`;
+  }
+
+  function renderContents(contents, level) {
+    return contents.map(c => {
+      if (c.type === 'Vide') {
+        return `<div class="item-box"><strong>Zone vide</strong> — Aucune menace apparente.</div>`;
+      }
+      if (c.type === 'Spécial') {
+        return `<div class="item-box special"><strong>Élément spécial :</strong> ${c.element}${c.detail ? ` ↳ ${c.detail}` : ''}</div>`;
+      }
+      if (c.type === 'Trésor') {
+        return `<div class="item-box treasure"><strong>💰 Trésor (${c.category}) :</strong> ${c.detail}</div>`;
+      }
+      if (c.type === 'Rencontre') {
+        return renderEncounterBox(c, level);
+      }
+      if (c.type === 'Piège potentiel') {
+        const s = c.dcc_stats;
+        const attrs = `data-dc="${escAttr(s.dc)}" data-damage="${escAttr(s.damage)}" data-save="${escAttr(s.save)}"`;
+        return `<div class="item-box danger" data-trap-box>
+          <strong>⚠️ Piège potentiel : ${c.trap}</strong> (Déclencheur : ${c.trigger})
+          <div class="statblock">
+            <strong>Calibrage DCC :</strong> ${s.severity} • <strong>DD :</strong> ${s.dc} • <strong>Dégâts :</strong> ${s.damage} (${s.save})
+          </div>
+          <div class="trap-actions">
+            <button type="button" class="btn-trap-search" ${attrs} title="À utiliser après un test de Détection des pièges réussi (coûte 1 tour).">🔍 Fouiller (1 tour)</button>
+            <button type="button" class="btn-trap-trigger" ${attrs}>⚠️ Déclencher le piège</button>
+          </div>
+          <div class="trap-result"></div>
+        </div>`;
+      }
+      return '';
+    }).join('');
+  }
+
+  function renderExits(exits) {
+    return exits.map(ex => {
+      if (!ex.type) {
+        const isDeadEnd = ex.direction === NO_WAY_OUT;
+        return `<div class="exit-badge">
+          <span class="exit-dir">${ex.direction}</span>
+          ${isDeadEnd ? `<div class="exit-actions"><button type="button" class="btn-search-walls" title="Le Voleur (ou Elfe/Mage) fouille les murs pendant 1 tour. En cas de test réussi, 2d6 : sur 10+, un passage secret s'ouvre.">🔍 Fouiller les murs (1 tour)</button></div><div class="secret-result"></div>` : ''}
+        </div>`;
+      }
+      const trapSpan = ex.trap
+        ? `<span class="trap-alert">⚠️ Piégée : ${ex.trap.trap} (${ex.trap.trigger}) — DD ${ex.trap.stats.dc}, ${ex.trap.stats.damage} (${ex.trap.stats.save})</span>`
+        : '';
+      const doorInfo = ex.material ? ` (${ex.material} — ${ex.status})` : '';
+      let statusHint = '';
+      if (ex.status === 'Verrouillée') {
+        statusHint = `<span class="exit-hint">🔒 Crochetage DD 12-14</span>`;
+      } else if (ex.status === 'Obstruée / Coincée') {
+        statusHint = `<span class="exit-hint">💪 Force DD 12</span>`;
+      }
+      return `<div class="exit-badge">
+        <span class="exit-dir">${ex.direction}</span> : ${ex.type}${doorInfo}${statusHint}${trapSpan}
+        <div><button type="button" class="btn-take-exit" data-exit-dir="${escAttr(ex.direction)}">Franchir →</button></div>
+      </div>`;
+    }).join('');
+  }
+
+  function openNextRoom(entryDirection = null) {
+    if (!requireData()) return;
+    runSafely(() => {
+      const { level, size } = readParty();
+      roomNumber++;
+      advanceTurn(1);
+      const room = generateNextRoom(level, size, entryDirection);
+      const display = document.getElementById('roomDisplay');
+      display.style.display = 'block';
+
+      const contentsHTML = renderContents(room.contents, level);
+      const exitsHTML = renderExits(room.exits);
+      const entryHTML = room.entry
+        ? `<div class="room-atmosphere" style="border-left-color:#5c85ad;">🚪 Entrée par le mur : <strong>${room.entry}</strong> (sortie vers ce mur ignorée)</div>`
+        : '';
+      const rollLabel = room.element === 'Salle'
+        ? `${room.contentRolls} tirage${room.contentRolls > 1 ? 's' : ''} de contenu sur 1d3`
+        : '1 tirage de contenu';
+
+      display.innerHTML = `
+        <div class="room-header">
+          <div class="room-title">#${roomNumber} — ${room.element} (${room.size})</div>
+          <div>Forme : <strong>${room.shape}</strong></div>
+        </div>
+        ${entryHTML}
+        <div class="room-atmosphere">🌫️ Atmosphère : ${room.atmosphere}</div>
+        <div class="section-block">
+          <h3>Contenu de la zone <span style="text-transform:none; letter-spacing:0; font-weight:normal; font-size:0.85rem; color:var(--text-muted);">(${rollLabel})</span></h3>
+          ${contentsHTML || '<div class="item-box"><strong>Zone vide</strong> — Aucune menace apparente.</div>'}
+        </div>
+        <div class="section-block" style="margin-bottom:0;">
+          <h3>Issues</h3>
+          <div class="exits-grid">${exitsHTML}</div>
+        </div>
+      `;
+
+      document.getElementById('wanderingOutput').innerHTML = '';
+      logHistory(`#${roomNumber} ${room.element} (${room.size})${room.entry ? ` — entrée par ${room.entry}` : ''} — contenu (${room.contentRolls}) : ${room.contents.map(x => x.type).join(', ')}`);
+      updateDepthUI();
+      if (targetDepth !== null && roomNumber === targetDepth) {
+        logHistory(`Profondeur cible atteinte (${targetDepth} salles) : la salle du Boss peut suivre.`);
+      }
+      display.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  }
+
+  function renderWanderingEncounter(level, size) {
+    const enc = rollEncounter(level, size);
+    const out = document.getElementById('tensionOutput');
+    out.innerHTML = `<strong style="color:#ff5555;">[1] RENCONTRE ERRANTE !</strong> Rencontre de profondeur (niveau ${level}) générée ci-dessous.`;
+    document.getElementById('wanderingOutput').innerHTML = `
+      <div class="section-block" style="margin-bottom:0;">
+        <h3>Rencontre errante</h3>
+        ${renderEncounterBox(enc, level)}
+      </div>`;
+    logHistory(`Jet de tension (1) : Rencontre errante — ${enc.count}x ${enc.monster.name_fr} (${enc.reaction}).`);
+  }
+
+  document.getElementById('btnGenDungeon').addEventListener('click', () => {
+    if (!requireData()) return;
+    runSafely(() => {
+      if (roomNumber > 0) {
+        const ok = confirm("Générer un nouveau donjon réinitialise la progression actuelle. Continuer ?");
+        if (!ok) return;
+        resetExploration();
+      }
+
+      const depthKey = document.getElementById('dungeonDepth').value;
+      const range = DEPTH_RANGES[depthKey] || DEPTH_RANGES.short;
+      targetLabel = range.label;
+      targetDepth = range.min + Math.floor(Math.random() * (range.max - range.min + 1));
+
+      const type = rollOnTable('dungeon_type').fr;
+      const constType = rollOnTable('construction_type').fr;
+      const status = rollOnTable('construction_status').fr;
+      const loc = rollOnTable('dungeon_location').fr;
+      const html = `<strong>${type}</strong> (${loc}) — ${constType}, <em>${status.toLowerCase()}</em>.` +
+        `<br><span style="font-size:0.9rem;">Profondeur cible : <strong>${targetDepth}</strong> salles (donjon ${targetLabel.toLowerCase()}).</span>`;
+      document.getElementById('dungeonHeaderOutput').innerHTML = html;
+      logHistory(`Découverte du donjon : ${type} (${loc}) — ${constType}, ${status.toLowerCase()}. Profondeur cible : ${targetDepth} salles.`);
+      updateDepthUI();
+    });
+  });
+
+  document.getElementById('btnAddTurn').addEventListener('click', () => {
+    advanceTurn(1);
+    logHistory('1 tour écoulé (fouille / crochetage / repos court).');
+  });
+
+  document.getElementById('btnNewTorch').addEventListener('click', () => {
+    light = 6;
+    updateTrackerUI();
+    logHistory('Nouvelle torche allumée (6 tours).');
+  });
+
+  document.getElementById('btnNewLantern').addEventListener('click', () => {
+    light = 24;
+    updateTrackerUI();
+    logHistory('Lanterne allumée (24 tours).');
+  });
+
+  document.getElementById('btnTensionRoll').addEventListener('click', () => {
+    if (!requireData()) return;
+    runSafely(() => {
+      const { level, size } = readParty();
+      const r = rollDice('1d6');
+      const out = document.getElementById('tensionOutput');
+      if (r === 1) {
+        renderWanderingEncounter(level, size);
+      } else if (r === 2) {
+        const sound = rollOnTable('sounds').fr;
+        out.innerHTML = `<strong style="color:#d4af37;">[2] Bruit inquiétant :</strong> ${sound}`;
+        logHistory(`Jet de tension (2) : ${sound}`);
+      } else {
+        out.innerHTML = `<strong>[${r}]</strong> Rien ne bouge dans l'obscurité...`;
+      }
+    });
+  });
+
+  const twists = [
+    "Une source de lumière vacille ou s'éteint brusquement.",
+    "Quelque chose vous suit dans le couloir précédent.",
+    "La magie ambiante s'agite (+1 au prochain sort, mais risque de revers).",
+    "Une porte derrière vous se referme ou se verrouille.",
+    "Vous trouvez les restes d'un autre groupe d'aventuriers.",
+    "L'architecture révèle un passage caché ou une faille.",
+    "Une influence de Patron ou de Divinité se manifeste.",
+    "Deux créatures ou factions sont en conflit à proximité.",
+    "Un objet ou une arme montre un signe d'usure.",
+    "Une odeur ou vibration trahit un piège ou un trésor proche.",
+    "L'air devient plus lourd ou l'eau monte lentement.",
+    "Un indice majeur sur le secret du donjon est découvert."
+  ];
+
+  document.getElementById('btnOracle').addEventListener('click', () => {
+    const mod = parseInt(document.getElementById('oracleMod').value, 10) || 0;
+    const nat = rollDice('1d20');
+    const total = nat + mod;
+    let verdict = '';
+    if (total <= 2) verdict = 'Non, et...';
+    else if (total <= 8) verdict = 'Non';
+    else if (total <= 10) verdict = 'Non, mais...';
+    else if (total <= 12) verdict = 'Oui, mais...';
+    else if (total <= 18) verdict = 'Oui';
+    else verdict = 'Oui, et...';
+
+    let twistText = '';
+    if (nat === 1 || nat === 10 || nat === 20) {
+      const tw = twists[rollDice('1d12') - 1];
+      twistText = `<br><span style="color:#d4af37;">⚡ Rebondissement (nat ${nat}) : ${tw}</span>`;
+    }
+    document.getElementById('oracleOutput').innerHTML =
+      `<strong>${verdict}</strong> (Jet : ${nat} ${mod >= 0 ? '+' + mod : mod} = ${total})${twistText}`;
+  });
+
+  // Actions dynamiques dans les cartes de salle / rencontre errante
+  document.addEventListener('click', event => {
+    const btn = event.target.closest('button');
+    if (!btn) return;
+
+    // Butin après victoire sur une rencontre
+    if (btn.classList.contains('btn-loot')) {
+      if (!requireData()) return;
+      runSafely(() => {
+        const level = parseInt(btn.dataset.level, 10) || readParty().level;
+        const loot = rollTreasure(level);
+        const lootEl = document.createElement('div');
+        lootEl.className = 'victory-loot';
+        const strong = document.createElement('strong');
+        strong.textContent = `💰 Butin de victoire (${loot.category}) : `;
+        lootEl.append(strong, document.createTextNode(loot.detail));
+        btn.replaceWith(lootEl);
+        logHistory(`Butin de victoire (${loot.category}) : ${loot.detail}`);
+      });
+      return;
+    }
+
+    // Franchir une issue : le nouveau lieu ne peut pas ressortir par le mur d'entrée
+    if (btn.classList.contains('btn-take-exit')) {
+      if (!requireData()) return;
+      const exitDir = btn.dataset.exitDir;
+      openNextRoom(OPPOSITE[exitDir] || null);
+      return;
+    }
+
+    // Fouille des murs dans un cul-de-sac : 1 tour, puis 2d6 sur 10+
+    if (btn.classList.contains('btn-search-walls')) {
+      if (!requireData()) return;
+      runSafely(() => {
+        advanceTurn(1);
+        const roll = rollDice('2d6');
+        const box = btn.closest('.exit-badge');
+        const out = box.querySelector('.secret-result');
+        if (roll >= 10) {
+          out.innerHTML = `<strong>🚪 Passage secret trouvé (2d6 = ${roll}) !</strong> Un passage s'ouvre dans le mur.`;
+          logHistory(`Fouille des murs (1 tour) : passage secret trouvé (2d6 = ${roll}) !`);
+          btn.outerHTML = `<button type="button" class="btn-secret-passage">🚪 Franchir le passage secret</button>`;
+        } else {
+          out.innerHTML = `<strong>Rien de trouvé (2d6 = ${roll}).</strong> Aucun passage secret révélé.`;
+          logHistory(`Fouille des murs (1 tour) : aucun passage secret (2d6 = ${roll}).`);
+        }
+      });
+      return;
+    }
+
+    // Entrer dans le passage secret découvert
+    if (btn.classList.contains('btn-secret-passage')) {
+      if (!requireData()) return;
+      openNextRoom(null);
+      return;
+    }
+
+    // Recherche de piège : 1 tour, test de Détection réussi puis 2d6 sur 10+
+    if (btn.classList.contains('btn-trap-search')) {
+      if (!requireData()) return;
+      runSafely(() => {
+        const box = btn.closest('[data-trap-box]');
+        const out = box.querySelector('.trap-result');
+        if (light <= 0) {
+          out.innerHTML = `<strong style="color:#ff6b6b;">Sans lumière :</strong> le Voleur ne peut plus chercher de pièges.`;
+          return;
+        }
+        advanceTurn(1);
+        const roll = rollDice('2d6');
+        const dc = btn.dataset.dc;
+        if (roll >= 10) {
+          out.innerHTML = `<strong>✅ Piège confirmé (2d6 = ${roll}) :</strong> piège réel prêt à être désamorcé (DD ${dc}) ou contourné.`;
+          logHistory(`Recherche de piège (1 tour, test réussi) : piège confirmé (2d6 = ${roll}, DD ${dc}).`);
+          btn.disabled = true;
+        } else {
+          out.innerHTML = `<strong>🟢 Fausse alerte (2d6 = ${roll}) :</strong> ce n'était pas un piège.`;
+          logHistory(`Recherche de piège (1 tour, test réussi) : fausse alerte (2d6 = ${roll}).`);
+          btn.disabled = true;
+          const triggerBtn = box.querySelector('.btn-trap-trigger');
+          if (triggerBtn) triggerBtn.disabled = true;
+        }
+      });
+      return;
+    }
+
+    // Déclenchement du piège : sauvegarde contre le DD
+    if (btn.classList.contains('btn-trap-trigger')) {
+      if (!requireData()) return;
+      runSafely(() => {
+        const box = btn.closest('[data-trap-box]');
+        const out = box.querySelector('.trap-result');
+        out.innerHTML = `<strong>💥 Piège déclenché :</strong> jet de sauvegarde (${btn.dataset.save}) DD ${btn.dataset.dc} ou subir ${btn.dataset.damage}.`;
+        logHistory(`Piège déclenché : JS ${btn.dataset.save} DD ${btn.dataset.dc} ou ${btn.dataset.damage}.`);
+        btn.disabled = true;
+      });
+      return;
+    }
+  });
+
+  document.getElementById('btnNextRoom').addEventListener('click', () => openNextRoom(null));
+
+  updateTrackerUI();
+  updateDepthUI();
+</script>
+</body>
+</html>

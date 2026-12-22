@@ -1,0 +1,11 @@
+# Dossiers et fichiers locaux non publiés
+archive/
+__pycache__/
+*.pyc
+__dcc_test.html
+
+# Fichiers système / éditeurs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

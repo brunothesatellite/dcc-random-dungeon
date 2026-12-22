@@ -1,0 +1,466 @@
+{
+  "metadata": {
+    "title": "Dungeon Generator (DCC Solo Edition)",
+    "version": "1.0.3-dcc",
+    "compiled_by": "Gustavo Coelho",
+    "adapted_by": "DCC Solo Extension Module",
+    "source_url": "http://casalgeek.com",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org"
+  },
+  "tables": {
+    "dungeon_type": {
+      "name_en": "Dungeon Type",
+      "name_fr": "Type de donjon",
+      "dice": "2d6",
+      "entries": [
+        { "min": 2, "max": 2, "en": "Citadel", "fr": "Citadelle" },
+        { "min": 3, "max": 3, "en": "Den / Lair", "fr": "Tanière / Antre" },
+        { "min": 4, "max": 4, "en": "Sewers", "fr": "Égouts" },
+        { "min": 5, "max": 6, "en": "Fortress", "fr": "Forteresse" },
+        { "min": 7, "max": 7, "en": "Mine", "fr": "Mine" },
+        { "min": 8, "max": 9, "en": "Prison", "fr": "Prison" },
+        { "min": 10, "max": 10, "en": "Temple", "fr": "Temple" },
+        { "min": 11, "max": 11, "en": "Palace", "fr": "Palais" },
+        { "min": 12, "max": 12, "en": "Mausoleum / Tomb", "fr": "Mausolée / Tombe" }
+      ]
+    },
+    "construction_type": {
+      "name_en": "Construction Type",
+      "name_fr": "Type de construction",
+      "dice": "1d6",
+      "entries": [
+        { "min": 1, "max": 3, "en": "Natural formation / Raw rock", "fr": "Formation naturelle / Roche brute" },
+        { "min": 4, "max": 6, "en": "Masonry / Carved stone", "fr": "Maçonnerie / Pierre taillée" }
+      ]
+    },
+    "construction_status": {
+      "name_en": "Construction Status",
+      "name_fr": "État de la construction",
+      "dice": "1d8",
+      "entries": [
+        { "min": 1, "max": 3, "en": "Well maintained", "fr": "Bien entretenu" },
+        { "min": 4, "max": 5, "en": "Decadent / Abandoned", "fr": "Décadent / Abandonné" },
+        { "min": 6, "max": 8, "en": "In ruins / Destroyed", "fr": "En ruines / Détruit" }
+      ]
+    },
+    "dungeon_location": {
+      "name_en": "Dungeon Location",
+      "name_fr": "Emplacement du donjon",
+      "dice": "2d6",
+      "entries": [
+        { "min": 2, "max": 2, "en": "Underwater", "fr": "Sous l'eau" },
+        { "min": 3, "max": 3, "en": "Abyss", "fr": "Abysse / Gouffre" },
+        { "min": 4, "max": 4, "en": "Cliff", "fr": "Falaise" },
+        { "min": 5, "max": 6, "en": "Forest", "fr": "Forêt" },
+        { "min": 7, "max": 7, "en": "Mountain", "fr": "Montagne" },
+        { "min": 8, "max": 9, "en": "Desert", "fr": "Désert" },
+        { "min": 10, "max": 10, "en": "Swamp", "fr": "Marais" },
+        { "min": 11, "max": 11, "en": "Glacier", "fr": "Glacier" },
+        { "min": 12, "max": 12, "en": "Island", "fr": "Île" }
+      ]
+    },
+    "dungeon_element": {
+      "name_en": "Dungeon Element",
+      "name_fr": "Élément du donjon",
+      "dice": "1d6",
+      "entries": [
+        { "min": 1, "max": 2, "en": "Corridor", "fr": "Couloir", "next_table": ["corridor_room_size", "corridor_content", "corridor_room_exits"] },
+        { "min": 3, "max": 6, "en": "Room", "fr": "Salle", "next_table": ["corridor_room_size", "room_shape", "room_content", "corridor_room_exits"] }
+      ]
+    },
+    "corridor_room_size": {
+      "name_en": "Corridor / Room Size",
+      "name_fr": "Taille du couloir / de la salle",
+      "dice": "1d6",
+      "entries": [
+        { "min": 1, "max": 1, "en": "Too small", "fr": "Très petit" },
+        { "min": 2, "max": 2, "en": "Small", "fr": "Petit" },
+        { "min": 3, "max": 4, "en": "Medium", "fr": "Moyen" },
+        { "min": 5, "max": 5, "en": "Large", "fr": "Grand" },
+        { "min": 6, "max": 6, "en": "Very large", "fr": "Très grand" }
+      ]
+    },
+    "room_shape": {
+      "name_en": "Room Shape",
+      "name_fr": "Forme de la salle",
+      "dice": "1d6",
+      "entries": [
+        { "min": 1, "max": 4, "en": "Rectangle", "fr": "Rectangle" },
+        { "min": 5, "max": 6, "en": "Special", "fr": "Spéciale", "next_table": "room_special_shape" }
+      ]
+    },
+    "room_special_shape": {
+      "name_en": "Room Special Shape",
+      "name_fr": "Forme spéciale de la salle",
+      "dice": "1d6",
+      "entries": [
+        { "min": 1, "max": 2, "en": "Circle", "fr": "Cercle" },
+        { "min": 3, "max": 3, "en": "Triangle", "fr": "Triangle" },
+        { "min": 4, "max": 4, "en": "Cross", "fr": "Croix" },
+        { "min": 5, "max": 5, "en": "Pentagon", "fr": "Pentagone" },
+        { "min": 6, "max": 6, "en": "Hexagon", "fr": "Hexagone" }
+      ]
+    },
+    "corridor_room_exits": {
+      "name_en": "Corridor/Room Exits",
+      "name_fr": "Sorties du couloir / de la salle",
+      "dice": "1d6",
+      "note_en": "Roll once for corridor and twice for room, ignoring existing exits on the same wall. After a successful locate secret door check, roll 2d6. If the value is greater than or equal to 10, a secret door has been found.",
+      "note_fr": "Lancer une fois pour un couloir et deux fois pour une salle, en ignorant les sorties déjà existantes sur le même mur. Après un test de détection de porte secrète réussi, lancer 2d6 : sur 10+, une porte secrète est trouvée.",
+      "entries": [
+        { "min": 1, "max": 1, "en": "No way out (there may be a secret door)", "fr": "Aucune issue (possible porte secrète)" },
+        { "min": 2, "max": 2, "en": "North", "fr": "Nord", "next_table": "exit_type" },
+        { "min": 3, "max": 3, "en": "South", "fr": "Sud", "next_table": "exit_type" },
+        { "min": 4, "max": 4, "en": "East", "fr": "Est", "next_table": "exit_type" },
+        { "min": 5, "max": 5, "en": "West", "fr": "Ouest", "next_table": "exit_type" },
+        { "min": 6, "max": 6, "en": "No way out (there may be a secret door)", "fr": "Aucune issue (possible porte secrète)" }
+      ]
+    },
+    "exit_type": {
+      "name_en": "Exit Type",
+      "name_fr": "Type de sortie",
+      "dice": "1d6",
+      "entries": [
+        { "min": 1, "max": 4, "en": "Door", "fr": "Porte", "next_table": ["door_type", "door_material"] },
+        { "min": 5, "max": 6, "en": "Archway / Free", "fr": "Arche / Passage libre" }
+      ]
+    },
+    "door_type": {
+      "name_en": "Door Type",
+      "name_fr": "Type de porte",
+      "dice": "1d8",
+      "entries": [
+        { "min": 1, "max": 1, "en": "Obstructed / Stuck", "fr": "Obstruée / Coincée" },
+        { "min": 2, "max": 2, "en": "False", "fr": "Fausse porte" },
+        { "min": 3, "max": 3, "en": "Open", "fr": "Ouverte" },
+        { "min": 4, "max": 5, "en": "Unlocked", "fr": "Déverrouillée" },
+        { "min": 6, "max": 7, "en": "Locked", "fr": "Verrouillée" },
+        { "min": 8, "max": 8, "en": "With a trap", "fr": "Piégée", "next_table": ["trap_type", "trap_trigger"] }
+      ]
+    },
+    "door_material": {
+      "name_en": "Door Material",
+      "name_fr": "Matériau de la porte",
+      "dice": "1d6",
+      "entries": [
+        { "min": 1, "max": 1, "en": "Metal", "fr": "Métal" },
+        { "min": 2, "max": 2, "en": "Grate", "fr": "Grille" },
+        { "min": 3, "max": 5, "en": "Wood", "fr": "Bois" },
+        { "min": 6, "max": 6, "en": "Stone", "fr": "Pierre" }
+      ]
+    },
+    "room_content": {
+      "name_en": "Room Content",
+      "name_fr": "Contenu de la salle",
+      "dice": "1d6",
+      "roll_count": "1d3",
+      "always_also_roll": "atmosphere",
+      "note_en": "Roll 1d3 times on this table + once on the Atmosphere table",
+      "note_fr": "Lancer 1d3 fois sur cette table + une fois sur la table Atmosphère",
+      "entries": [
+        { "min": 1, "max": 2, "en": "Special", "fr": "Spécial", "next_table": "room_special_content" },
+        { "min": 3, "max": 3, "en": "Empty", "fr": "Vide" },
+        { "min": 4, "max": 5, "en": "Danger", "fr": "Danger", "next_table": "dangers" },
+        { "min": 6, "max": 6, "en": "Treasure", "fr": "Trésor", "next_table": "treasure_type" }
+      ]
+    },
+    "corridor_content": {
+      "name_en": "Corridor Content",
+      "name_fr": "Contenu du couloir",
+      "dice": "1d6",
+      "roll_count": "1",
+      "always_also_roll": "atmosphere",
+      "note_en": "Roll once on this table + once on the Atmosphere table",
+      "note_fr": "Lancer une fois sur cette table + une fois sur la table Atmosphère",
+      "entries": [
+        { "min": 1, "max": 3, "en": "Empty", "fr": "Vide" },
+        { "min": 4, "max": 5, "en": "Danger", "fr": "Danger", "next_table": "dangers" },
+        { "min": 6, "max": 6, "en": "Treasure", "fr": "Trésor", "next_table": "treasure_type" }
+      ]
+    },
+    "room_special_content": {
+      "name_en": "Room Special Content",
+      "name_fr": "Contenu spécial de la salle",
+      "dice": "2d10",
+      "entries": [
+        { "min": 2, "max": 2, "en": "Abyss / Rift / Pit", "fr": "Abysse / Faille / Fosse" },
+        { "min": 3, "max": 3, "en": "Skulls/bones column(s)", "fr": "Colonne(s) de crânes et d'ossements" },
+        { "min": 4, "max": 4, "en": "Altar", "fr": "Autel", "next_table": "altar_or_runes" },
+        { "min": 5, "max": 5, "en": "Fungal colony", "fr": "Colonie fongique" },
+        { "min": 6, "max": 6, "en": "Metal / Mineral shafts", "fr": "Filons de métal / minéraux" },
+        { "min": 7, "max": 7, "en": "Runes/Hieroglyphics on the floor, walls and/or columns", "fr": "Runes / Hiéroglyphes sur le sol, les murs et/ou les colonnes", "next_table": "altar_or_runes" },
+        { "min": 8, "max": 8, "en": "Debris/Rubble/Garbage", "fr": "Débris / Gravats / Ordures" },
+        { "min": 9, "max": 9, "en": "Stairs / Trapdoor", "fr": "Escaliers / Trappe" },
+        { "min": 10, "max": 10, "en": "Statue(s) / Obelisk(s)", "fr": "Statue(s) / Obélisque(s)" },
+        { "min": 11, "max": 12, "en": "Furnished", "fr": "Meublée", "next_table": "furnished_room" },
+        { "min": 13, "max": 13, "en": "Fountain / Well / Pool", "fr": "Fontaine / Puits / Bassin", "next_table": "fountain_effect" },
+        { "min": 14, "max": 14, "en": "Fireplace / Bonfire", "fr": "Cheminée / Brasero" },
+{ "min": 15, "max": 15, "en": "Paintings / Tapestries / Frescoes / Mosaics", "fr": "Peintures / Tapisseries / Fresques / Mosaïques" },
+{ "min": 16, "max": 16, "en": "Stalactites/Stalagmites", "fr": "Stalactites / Stalagmites" },
+{ "min": 17, "max": 17, "en": "Webs / Slime / Ooze", "fr": "Toiles d'araignée / Limon / Vase" },
+{ "min": 18, "max": 18, "en": "Sarcophagus(es)", "fr": "Sarcophage(s)" },
+{ "min": 19, "max": 19, "en": "Pile of Bones / Corpses", "fr": "Tas d'ossements / Cadavres" },
+{ "min": 20, "max": 20, "en": "Underground River / Lake", "fr": "Rivière / Lac souterrain" }
+]
+},
+"furnished_room": {
+"name_en": "Furnished Room",
+"name_fr": "Salle meublée",
+"dice": "1d10",
+"entries": [
+{ "min": 1, "max": 1, "en": "Bedroom / Dorm", "fr": "Chambre / Dortoir" },
+{ "min": 2, "max": 2, "en": "Kitchen / Dining Room", "fr": "Cuisine / Salle à manger" },
+{ "min": 3, "max": 3, "en": "Laboratory", "fr": "Laboratoire" },
+{ "min": 4, "max": 4, "en": "Library", "fr": "Bibliothèque" },
+{ "min": 5, "max": 5, "en": "Chapel", "fr": "Chapelle" },
+{ "min": 6, "max": 6, "en": "Crypt / Tomb", "fr": "Crypte / Tombeau" },
+{ "min": 7, "max": 7, "en": "Prison / Dungeon", "fr": "Prison / Cachot" },
+{ "min": 8, "max": 8, "en": "Arsenal / Depot", "fr": "Arsenal / Dépôt" },
+{ "min": 9, "max": 9, "en": "Workshop / Forge", "fr": "Atelier / Forge" },
+{ "min": 10, "max": 10, "en": "Museum / Trophy Room", "fr": "Musée / Salle des trophées" }
+]
+},
+"corridor_special_content": {
+"name_en": "Corridor Special Content",
+"name_fr": "Contenu spécial du couloir",
+"dice": "1d8",
+"entries": [
+{ "min": 1, "max": 1, "en": "Stairs / Trapdoor", "fr": "Escaliers / Trappe" },
+{ "min": 2, "max": 2, "en": "Statue / Obelisk", "fr": "Statue / Obélisque" },
+{ "min": 3, "max": 3, "en": "Runes / Hieroglyphics", "fr": "Runes / Hiéroglyphes", "next_table": "altar_or_runes" },
+{ "min": 4, "max": 4, "en": "Paintings / Tapestries / Frescoes / Mosaics", "fr": "Peintures / Tapisseries / Fresques / Mosaïques" },
+{ "min": 5, "max": 5, "en": "Pile of Bones / Corpses", "fr": "Tas d'ossements / Cadavres" },
+{ "min": 6, "max": 6, "en": "Stalactites / Stalagmites", "fr": "Stalactites / Stalagmites" },
+{ "min": 7, "max": 7, "en": "Debris/Rubble/Garbage", "fr": "Débris / Gravats / Ordures" },
+{ "min": 8, "max": 8, "en": "Metal / Mineral shafts", "fr": "Filons de métal / minéraux" }
+]
+},
+"atmosphere": {
+"name_en": "Atmosphere",
+"name_fr": "Atmosphère",
+"dice": "1d8",
+"entries": [
+{ "min": 1, "max": 1, "en": "Nothing special", "fr": "Rien de spécial" },
+{ "min": 2, "max": 2, "en": "Cold and damp air", "fr": "Air froid et humide" },
+{ "min": 3, "max": 3, "en": "Heavy and moldy air", "fr": "Air lourd et moisi" },
+{ "min": 4, "max": 4, "en": "Thin mist by the ground", "fr": "Fine brume au ras du sol" },
+{ "min": 5, "max": 5, "en": "Thick fog", "fr": "Brouillard épais" },
+{ "min": 6, "max": 6, "en": "Strange odor", "fr": "Odeur étrange" },
+{ "min": 7, "max": 7, "en": "Horrible smell", "fr": "Odeur pestilentielle" },
+{ "min": 8, "max": 8, "en": "Sounds", "fr": "Sons / Bruits", "next_table": "sounds" }
+]
+},
+"sounds": {
+"name_en": "Sounds",
+"name_fr": "Sons",
+"dice": "2d6",
+"entries": [
+{ "min": 2, "max": 2, "en": "A hysterical laugh", "fr": "Un rire hystérique" },
+{ "min": 3, "max": 3, "en": "Wailing", "fr": "Des lamentations" },
+{ "min": 4, "max": 4, "en": "Something scratching the floor / walls", "fr": "Quelque chose qui gratte le sol ou les murs" },
+{ "min": 5, "max": 5, "en": "Grunts", "fr": "Des grognements" },
+{ "min": 6, "max": 6, "en": "A hiss", "fr": "Un sifflement" },
+{ "min": 7, "max": 7, "en": "Footsteps", "fr": "Des bruits de pas" },
+{ "min": 8, "max": 8, "en": "Growling", "fr": "Un grondement sourd" },
+{ "min": 9, "max": 9, "en": "Howling", "fr": "Des hurlements" },
+{ "min": 10, "max": 10, "en": "Whispers", "fr": "Des chuchotements" },
+{ "min": 11, "max": 11, "en": "A sudden scream", "fr": "Un cri soudain" },
+{ "min": 12, "max": 12, "en": "A melody", "fr": "Une mélodie" }
+]
+},
+"dangers": {
+"name_en": "Dangers",
+"name_fr": "Dangers",
+"dice": "1d6",
+"note_en": "After a successful locate trap check, roll 2d6. If the value is greater than or equal to 10, a trap has been found.",
+"note_fr": "Après un test de détection de piège réussi, lancer 2d6 : sur 10+, un piège est trouvé.",
+"entries": [
+{ "min": 1, "max": 4, "en": "Encounter", "fr": "Rencontre", "next_table": ["encounter", "number_of_monsters", "monster_reaction"] },
+{ "min": 5, "max": 6, "en": "There may be a trap", "fr": "Il y a peut-être un piège", "next_table": ["trap_type", "trap_trigger"] }
+]
+},
+"encounter": {
+"name_en": "Encounter",
+"name_fr": "Rencontre",
+"dice": "2d8",
+"entries": [
+{ "min": 2, "max": 2, "en": "Fey", "fr": "Fée / Créature féerique" },
+{ "min": 3, "max": 3, "en": "Elemental", "fr": "Élémentaire" },
+{ "min": 4, "max": 4, "en": "Construct", "fr": "Créature artificielle / Golem" },
+{ "min": 5, "max": 5, "en": "Dragon", "fr": "Dragon" },
+{ "min": 6, "max": 6, "en": "Magical Beast", "fr": "Bête magique" },
+{ "min": 7, "max": 7, "en": "Ooze", "fr": "Vase / Limon" },
+{ "min": 8, "max": 8, "en": "Human", "fr": "Humain" },
+{ "min": 9, "max": 10, "en": "Humanoid", "fr": "Humanoïde" },
+{ "min": 11, "max": 11, "en": "Plant / Fungal", "fr": "Plante / Créature fongique" },
+{ "min": 12, "max": 12, "en": "Beast", "fr": "Bête / Animal" },
+{ "min": 13, "max": 13, "en": "Undead", "fr": "Mort-vivant" },
+{ "min": 14, "max": 14, "en": "Aberration", "fr": "Aberration" },
+{ "min": 15, "max": 15, "en": "Extraplanar", "fr": "Extraplanaire / Démon" },
+{ "min": 16, "max": 16, "en": "Giant", "fr": "Géant" }
+]
+},
+"number_of_monsters": {
+"name_en": "Number of Monsters",
+"name_fr": "Nombre de monstres",
+"dice": "1d6",
+"entries": [
+{ "min": 1, "max": 1, "en": "Equal to the number of characters -1, with a minimum of 1", "fr": "Égal au nombre de personnages -1 (minimum 1)", "formula": "max(1, party_size - 1)" },
+{ "min": 2, "max": 4, "en": "Equal to the number of characters", "fr": "Égal au nombre de personnages", "formula": "party_size" },
+{ "min": 5, "max": 5, "en": "Equal to the number of characters +1", "fr": "Égal au nombre de personnages +1", "formula": "party_size + 1" },
+{ "min": 6, "max": 6, "en": "Equal to the number of characters +2", "fr": "Égal au nombre de personnages +2", "formula": "party_size + 2" }
+]
+},
+"monster_reaction": {
+"name_en": "Monster Reaction",
+"name_fr": "Réaction des monstres",
+"dice": "1d10",
+"entries": [
+{ "min": 1, "max": 1, "en": "Frightened", "fr": "Effrayé" },
+{ "min": 2, "max": 2, "en": "Friendly", "fr": "Amical" },
+{ "min": 3, "max": 3, "en": "Neutral", "fr": "Neutre" },
+{ "min": 4, "max": 6, "en": "Hostile", "fr": "Hostile" },
+{ "min": 7, "max": 10, "en": "Agressive", "fr": "Agressif" }
+]
+},
+"treasure_type": {
+"name_en": "Treasure Type",
+"name_fr": "Type de trésor",
+"dice": "1d8",
+"entries": [
+{ "min": 1, "max": 3, "en": "Coins", "fr": "Pièces" },
+{ "min": 4, "max": 4, "en": "Gemstones", "fr": "Pierres précieuses" },
+{ "min": 5, "max": 5, "en": "Jewelry (ring, necklace, bracelet, etc.)", "fr": "Bijoux (anneau, collier, bracelet, etc.)" },
+{ "min": 6, "max": 6, "en": "Gold object and/or gemstones", "fr": "Objet en or et/ou pierres précieuses" },
+{ "min": 7, "max": 7, "en": "Art / high quality object", "fr": "Œuvre d'art / objet de grande qualité" },
+{ "min": 8, "max": 8, "en": "Magical item", "fr": "Objet magique", "next_table": "dcc_magical_item" }
+]
+},
+"trap_type": {
+"name_en": "Trap Type",
+"name_fr": "Type de piège",
+"dice": "2d8",
+"always_also_roll": "trap_dcc_stats",
+"entries": [
+{ "min": 2, "max": 2, "en": "Blinding light", "fr": "Lumière aveuglante" },
+{ "min": 3, "max": 3, "en": "Incineration", "fr": "Incinération" },
+{ "min": 4, "max": 4, "en": "Spear pit", "fr": "Fosse à pieux" },
+{ "min": 5, "max": 5, "en": "Explosion", "fr": "Explosion" },
+{ "min": 6, "max": 6, "en": "Poisonous gas", "fr": "Gaz empoisonné" },
+{ "min": 7, "max": 7, "en": "Crushing", "fr": "Écrasement" },
+{ "min": 8, "max": 8, "en": "Arrows", "fr": "Flèches" },
+{ "min": 9, "max": 9, "en": "Alarm", "fr": "Alarme" },
+{ "min": 10, "max": 10, "en": "Poisonous darts", "fr": "Fléchettes empoisonnées" },
+{ "min": 11, "max": 11, "en": "Bottomless pit", "fr": "Fosse sans fond" },
+{ "min": 12, "max": 12, "en": "Flooding", "fr": "Inondation" },
+{ "min": 13, "max": 13, "en": "Guillotine", "fr": "Guillotine" },
+{ "min": 14, "max": 14, "en": "Acid pit", "fr": "Fosse d'acide" },
+{ "min": 15, "max": 15, "en": "Electric shock", "fr": "Décharge électrique" },
+{ "min": 16, "max": 16, "en": "Acid spray", "fr": "Jet d'acide" }
+]
+},
+"trap_trigger": {
+"name_en": "Trap Trigger",
+"name_fr": "Déclencheur du piège",
+"dice": "1d10",
+"entries": [
+{ "min": 1, "max": 2, "en": "Touch", "fr": "Toucher" },
+{ "min": 3, "max": 4, "en": "Step", "fr": "Marcher dessus" },
+{ "min": 5, "max": 6, "en": "Pass through / Cross", "fr": "Traverser / Franchir" },
+{ "min": 7, "max": 8, "en": "Open", "fr": "Ouvrir" },
+{ "min": 9, "max": 10, "en": "Move", "fr": "Déplacer" }
+]
+},
+"fountain_effect": {
+"name_en": "Fountain Effect",
+"name_fr": "Effet de la fontaine",
+"dice": "1d6",
+"entries": [
+{ "min": 1, "max": 2, "en": "Negative effect", "fr": "Effet négatif", "next_table": "fountain_negative" },
+{ "min": 3, "max": 4, "en": "Neutral effect", "fr": "Effet neutre", "next_table": "fountain_neutral" },
+{ "min": 5, "max": 6, "en": "Positive effect", "fr": "Effet positif", "next_table": "fountain_positive" }
+]
+},
+"fountain_negative": {
+"name_en": "Fountain - Negative Effect (DCC)",
+"name_fr": "Fontaine - Effet négatif (DCC)",
+"dice": "1d6",
+"entries": [
+{ "min": 1, "max": 1, "fr": "Eau putride : JS Vigueur DD 12 ou -1d3 Endurance (récupérable après repos)" },
+{ "min": 2, "max": 2, "fr": "Eau d'oubli : le Mage ou Clerc perd aléatoirement un sort mémorisé pour la journée" },
+{ "min": 3, "max": 3, "fr": "Malédiction de plomb : -1d sur la chaîne de dés aux jets d'Initiative et de Réflexes pendant 1h" },
+{ "min": 4, "max": 4, "fr": "Eau acide : 1d6 dégâts et l'armure ou l'arme trempée subit -1 permanent" },
+{ "min": 5, "max": 5, "fr": "Corruption mineure : JS Volonté DD 12 ou tirer sur la table de Corruption mineure du livre DCC" },
+{ "min": 6, "max": 6, "fr": "Appel des profondeurs : l'eau bouillonne et invoque 1d3 élémentaires d'eau mineurs ou vases" }
+]
+},
+"fountain_neutral": {
+"name_en": "Fountain - Neutral Effect (DCC)",
+"name_fr": "Fontaine - Effet neutre / étrange (DCC)",
+"dice": "1d6",
+"entries": [
+{ "min": 1, "max": 1, "fr": "Vision d'un autre lieu du donjon (révèle le contenu de la prochaine salle)" },
+{ "min": 2, "max": 2, "fr": "La peau et les cheveux du buveur prennent une teinte métallique ou phosphorescente pendant 24h" },
+{ "min": 3, "max": 3, "fr": "Le buveur comprend et parle une langue ancienne ou démoniaque pendant 1 heure" },
+{ "min": 4, "max": 4, "fr": "L'eau a le goût du vin le plus fin et rassasie comme un repas complet" },
+{ "min": 5, "max": 5, "fr": "La voix du personnage résonne comme un écho métallique (+2 Intimidation, -2 Discrétion)" },
+{ "min": 6, "max": 6, "fr": "L'eau est gelée mais ne mouille pas ; elle éteint toute flamme non magique à 3 mètres" }
+]
+},
+"fountain_positive": {
+"name_en": "Fountain - Positive Effect (DCC)",
+"name_fr": "Fontaine - Effet positif (DCC)",
+"dice": "1d6",
+"entries": [
+{ "min": 1, "max": 1, "fr": "Eau vivifiante : soigne 1d6+1 PV (utilisable une seule fois par personnage)" },
+{ "min": 2, "max": 2, "fr": "Bénédiction du destin : restaure +1d3 points de Chance brûlés" },
+{ "min": 3, "max": 3, "fr": "Clarté arcanique : le prochain jet d'incantation bénéficie d'un bonus de +1d sur la chaîne de dés" },
+{ "min": 4, "max": 4, "fr": "Peau de pierre : +2 à la CA pendant 1 heure" },
+{ "min": 5, "max": 5, "fr": "Regard nyctalope : vision dans le noir total sur 18 mètres pendant 2 heures" },
+{ "min": 6, "max": 6, "fr": "Purification : neutralise tout poison, maladie ou pénalité temporaire de caractéristique" }
+]
+},
+"altar_or_runes": {
+"name_en": "Altar / Runes (DCC)",
+"name_fr": "Autel / Runes - Interaction DCC",
+"dice": "1d8",
+"entries": [
+{ "min": 1, "max": 1, "fr": "Autel d'un Patron : un sacrifice (1d4 PV ou 50 PO) accorde +1d au prochain jet de sort" },
+{ "min": 2, "max": 2, "fr": "Runes d'avertissement : déchiffrer (JS Intelligence DD 11) révèle un piège ou une faiblesse d'un monstre proche" },
+{ "min": 3, "max": 3, "fr": "Glyphe de transfert : toucher permet d'échanger jusqu'à 3 points de Chance entre deux PJ" },
+{ "min": 4, "max": 4, "fr": "Autel profané : le Clerc peut le reconsacrer (test d'incantation DD 12) pour réduire son Désaveu de 1" },
+{ "min": 5, "max": 5, "fr": "Fissure planaire : l'air vibre ; tout sort lancé dans cette salle subit un jet de Magie Mercurielle supplémentaire" },
+{ "min": 6, "max": 6, "fr": "Stèle des noms oubliés : inscrire son nom donne +1 permanent en Volonté, mais attire l'attention d'une entité" },
+{ "min": 7, "max": 7, "fr": "Brasero d'âme : brûler un objet magique ou précieux restaure 1 sort perdu du Mage" },
+{ "min": 8, "max": 8, "fr": "Piège runique : toute lecture à voix haute déclenche une décharge (1d8 dégâts, JS Réflexes DD 13)" }
+]
+},
+"dcc_magical_item": {
+"name_en": "Magical Item (DCC)",
+"name_fr": "Objet magique typé Appendix N / DCC",
+"dice": "1d10",
+"entries": [
+{ "min": 1, "max": 2, "fr": "Parchemin de sort DCC (tirer 1 sort de niveau 1 ou 2 aléatoire avec son effet mercuriel)" },
+{ "min": 3, "max": 4, "fr": "Potion étrange (ex. : sang de troll, élixir d'ombre, huile d'acide - 1d3 doses)" },
+{ "min": 5, "max": 5, "fr": "Arme +1 maudite ou vivante (possède une personnalité, un objectif et +1d3 dégâts contre un type d'ennemi)" },
+{ "min": 6, "max": 6, "en": "Luck Charm", "fr": "Amulette de Chance (contient 1d4+1 points de Chance utilisables avant de tomber en poussière)" },
+{ "min": 7, "max": 7, "fr": "Anneau d'ombre (permet au Voleur de relancer un jet de Discrétion ou Crochetage 1x/jour)" },
+{ "min": 8, "max": 8, "fr": "Baguette instable (lance un sort niveau 1 avec 1d16 ; sur 1, déclenche une corruption)" },
+{ "min": 9, "max": 9, "fr": "Relique divine mineure (+1 aux tests d'imposition des mains ou de renvoi des morts-vivants)" },
+{ "min": 10, "max": 10, "fr": "Artefact bizarre (ex. : lanterne qui révèle les portes secrètes mais attire les morts-vivants)" }
+]
+},
+"trap_dcc_stats": {
+"name_en": "Trap DCC Calibration",
+"name_fr": "Calibrage mécanique DCC des pièges",
+"dice": "1d6",
+"note_fr": "À appliquer en complément de 'trap_type' de Dungeon Generator pour obtenir le DD et les dégâts DCC.",
+"entries": [
+{ "min": 1, "max": 2, "severity": "Mineur / Avertissement", "dc": 11, "damage": "1d4", "save": "Réflexes ou Vigueur" },
+{ "min": 3, "max": 5, "severity": "Dangereux", "dc": 13, "damage": "1d8", "save": "Réflexes ou Vigueur" },
+{ "min": 6, "max": 6, "severity": "Mortel (Appendix N)", "dc": 15, "damage": "2d6 + effet secondaire (poison/chute)", "save": "Réflexes ou Vigueur" }
+]
+}
+}
+}

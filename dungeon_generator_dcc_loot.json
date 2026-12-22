@@ -1,0 +1,233 @@
+{
+  "metadata": {
+    "title": "DCC Treasure Generator Mapped to Dungeon Generator",
+    "compatible_with": "Dungeon Generator v1.0.3 (Gustavo Coelho)",
+    "system": "Dungeon Crawl Classics RPG",
+    "currency_conversion": "1 PP = 10 PO | 1 PE = 0,5 PO | 1 PO = 10 PA | 1 PA = 10 PC"
+  },
+  "treasure_by_tier": {
+    "tier_1_2": {
+      "levels": [1, 2],
+      "Coins": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "3d20 PC + 1d20 PA dans une bourse moisie" },
+          { "min": 3, "max": 4, "fr": "2d20 PA + 1d10 PO frappées à l'effigie d'un roi oublié" },
+          { "min": 5, "max": 5, "fr": "3d10 PO + 1d6 PE (électrum terni)" },
+          { "min": 6, "max": 6, "fr": "Coffret verrouillé (DD 12) : 5d10 PO + 2d20 PA" }
+        ]
+      },
+      "Gemstones": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "1d3 quartz ou agates brutes (10 PO chacune)" },
+          { "min": 3, "max": 4, "fr": "1d2 turquoises ou grenats fissurés (25 PO chacun)" },
+          { "min": 5, "max": 5, "fr": "1 pierre de sang ou améthyste taillée (50 PO)" },
+          { "min": 6, "max": 6, "fr": "1 perle noire ou opale de feu (100 PO)" }
+        ]
+      },
+      "Jewelry": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "Anneau en argent gravé de runes serpentines (20 PO)" },
+          { "min": 3, "max": 4, "fr": "Broche en bronze sertie d'un éclat d'ambre (35 PO)" },
+          { "min": 5, "max": 5, "fr": "Collier en os poli et perles d'eau douce (60 PO)" },
+          { "min": 6, "max": 6, "fr": "Bracelet en or fin représentant un dragon dévorant sa queue (120 PO)" }
+        ]
+      },
+      "Gold object and/or gemstones": {
+        "dice": "1d4",
+        "entries": [
+          { "min": 1, "max": 1, "fr": "Calice en or cabossé (75 PO) + 1 grenat (25 PO)" },
+          { "min": 2, "max": 2, "fr": "Idole miniature en or massif aux yeux d'obsidienne (100 PO)" },
+          { "min": 3, "max": 3, "fr": "Dague cérémonielle à pommeau d'or et 2 améthystes (150 PO)" },
+          { "min": 4, "max": 4, "fr": "Couronne funéraire en feuilles d'or + 3 pierres précieuses (200 PO)" }
+        ]
+      },
+      "Art / high quality object": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "Grimoire ancien relié en peau de reptile (50 PO pour un érudit ou mage)" },
+          { "min": 3, "max": 4, "fr": "Tapisserie roulée illustrant la chute d'une cité antique (80 PO, encombrante)" },
+          { "min": 5, "max": 5, "fr": "Arme de maître parfaitement équilibrée (+1 au toucher non magique, valeur 100 PO)" },
+          { "min": 6, "max": 6, "fr": "Astrolabe en laiton et cristal (150 PO, +1 aux tests d'astrologie/navigation)" }
+        ]
+      },
+      "Magical item": {
+        "next_table": "dcc_magical_item",
+        "fallback_fr": "1 parchemin de sort niveau 1 (tirer la magie mercurielle) ou 1 potion de soin (1d6+1 PV)."
+      }
+    },
+    "tier_3_4": {
+      "levels": [3, 4],
+      "Coins": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "6d20 PA + 4d20 PO" },
+          { "min": 3, "max": 4, "fr": "8d20 PO + 3d10 PE" },
+          { "min": 5, "max": 5, "fr": "1d4 x 100 PO dans une urne funéraire scellée" },
+          { "min": 6, "max": 6, "fr": "Coffre piégé (DD 14) : 2d4 x 100 PO + 2d10 PP" }
+        ]
+      },
+      "Gemstones": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "2d3 grenats ou jades sculptés (50 PO chacun)" },
+          { "min": 3, "max": 4, "fr": "1d4 opales noires ou topazes (100 PO chacune)" },
+          { "min": 5, "max": 5, "fr": "1d2 saphirs étoilés (250 PO chacun)" },
+          { "min": 6, "max": 6, "fr": "1 rubis sang-de-pigeon taillé (500 PO)" }
+        ]
+      },
+      "Jewelry": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "Torque en or tressé (150 PO)" },
+          { "min": 3, "max": 4, "fr": "Chevalière d'un archimage disparu sertie d'un saphir (250 PO)" },
+          { "min": 5, "max": 5, "fr": "Diadème en platine et perles lunaires (400 PO)" },
+          { "min": 6, "max": 6, "fr": "Pectoral royal incrusté d'émeraudes (600 PO)" }
+        ]
+      },
+      "Gold object and/or gemstones": {
+        "dice": "1d4",
+        "entries": [
+          { "min": 1, "max": 1, "fr": "Encensoir en or ciselé (200 PO) + 2 opales (100 PO)" },
+          { "min": 2, "max": 2, "fr": "Masque mortuaire en or massif (350 PO)" },
+          { "min": 3, "max": 3, "fr": "Coffret à bijoux en or contenant 1d4+1 gemmes de 100 PO" },
+          { "min": 4, "max": 4, "fr": "Statuette d'une divinité du Chaos en or et rubis (750 PO)" }
+        ]
+      },
+      "Art / high quality object": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "Armure de plates ou cotte de mailles naine ouvragée (250 PO)" },
+          { "min": 3, "max": 4, "fr": "Codex d'invocation de Patron (350 PO, confère +1 au prochain jet d'invocation)" },
+          { "min": 5, "max": 5, "fr": "Sarcophage miniature en albâtre et lapis-lazuli (450 PO)" },
+          { "min": 6, "max": 6, "fr": "Miroir en argent noirci (600 PO, permet de lancer Clairvoyance 1x/semaine)" }
+        ]
+      },
+      "Magical item": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "2 parchemins de sorts DCC (niveau 1 et niveau 2)" },
+          { "min": 3, "max": 4, "fr": "1 arme ou bouclier +1 doté d'un pouvoir mineur (lumière, détection du mal/chaos)" },
+          { "min": 5, "max": 5, "fr": "Anneau de protection +1 (CA et Jets de Sauvegarde)" },
+          { "min": 6, "max": 6, "fr": "Baguette ou bâton avec 1d8+4 charges d'un sort de niveau 2" }
+        ]
+      }
+    },
+    "tier_5_6": {
+      "levels": [5, 6],
+      "Coins": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "3d6 x 100 PO" },
+          { "min": 3, "max": 4, "fr": "4d6 x 100 PO + 5d10 PP" },
+          { "min": 5, "max": 5, "fr": "1d6 x 500 PO + 1d100 PP" },
+          { "min": 6, "max": 6, "fr": "Trésor de guerre : 2d6 x 500 PO en lingots estampillés" }
+        ]
+      },
+      "Gemstones": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "1d4 saphirs ou émeraudes (300 PO chacun)" },
+          { "min": 3, "max": 4, "fr": "1d3 rubis ou diamants bruts (500 PO chacun)" },
+          { "min": 5, "max": 5, "fr": "1 diamant noir ou cœur de rubis (1 000 PO)" },
+          { "min": 6, "max": 6, "fr": "Écrin de 1d4+1 pierres précieuses parfaites (750 PO chacune)" }
+        ]
+      },
+      "Jewelry": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "Collier en platine et diamants (800 PO)" },
+          { "min": 3, "max": 4, "fr": "Couronne d'un roi-sorcier en or noir (1 200 PO)" },
+          { "min": 5, "max": 5, "fr": "Sceptre cérémoniel serti d'émeraudes (1 800 PO)" },
+          { "min": 6, "max": 6, "fr": "Parure complète de haute prêtresse en mithral et rubis (2 500 PO)" }
+        ]
+      },
+      "Gold object and/or gemstones": {
+        "dice": "1d4",
+        "entries": [
+          { "min": 1, "max": 1, "fr": "Trône portatif plaqué or et 3 saphirs (1 000 PO)" },
+          { "min": 2, "max": 2, "fr": "Coffret d'alchimiste en or contenant 1d4+2 gemmes de 250 PO" },
+          { "min": 3, "max": 3, "fr": "Buste grandeur nature en or massif (1 800 PO, très lourd)" },
+          { "min": 4, "max": 4, "fr": "Reliquaire en or pur renfermant un diamant de 1 500 PO (total 2 500 PO)" }
+        ]
+      },
+      "Art / high quality object": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "Grimoire complet d'un sorcier de niveau 4 contenant 1d4 sorts (1 000 PO)" },
+          { "min": 3, "max": 4, "fr": "Armure complète en mithral (+1 CA sans malus d'encombrement, valeur 1 500 PO)" },
+          { "min": 5, "max": 5, "fr": "Planétarium mécanique en or et cristal (2 000 PO)" },
+          { "min": 6, "max": 6, "fr": "Tableau maudit mais d'une valeur inestimable (3 000 PO auprès d'un collectionneur)" }
+        ]
+      },
+      "Magical item": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "Arme +2 intelligente avec alignement, ego et pouvoir spécial (Appendix N)" },
+          { "min": 3, "max": 4, "fr": "Objet merveilleux majeur (ex. : Bottes de lévitation, Cape d'invisibilité, Sac sans fond)" },
+          { "min": 5, "max": 5, "fr": "Grimoire ou parchemins de sorts de niveau 3-4" },
+          { "min": 6, "max": 6, "fr": "Armure +2 ou Bouclier absorbant les sorts (1x/jour)" }
+        ]
+      }
+    },
+    "tier_7_9": {
+      "levels": [7, 9],
+      "Coins": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "2d6 x 1 000 PO" },
+          { "min": 3, "max": 4, "fr": "3d6 x 1 000 PO + 2d100 PP" },
+          { "min": 5, "max": 5, "fr": "1d4 x 5 000 PO en pièces antiques et platine" },
+          { "min": 6, "max": 6, "fr": "Salle du trésor d'un dragon ou archimage : 4d6 x 1 000 PO + 5d100 PP" }
+        ]
+      },
+      "Gemstones": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "2d4 diamants ou rubis parfaits (1 000 PO chacun)" },
+          { "min": 3, "max": 4, "fr": "1d4 gemmes astrales ou larmes de dragon (2 500 PO chacune)" },
+          { "min": 5, "max": 5, "fr": "1 gemme d'âme légendaire (5 000 PO, peut alimenter un rituel majeur)" },
+          { "min": 6, "max": 6, "fr": "Coffre rempli de 2d6 gemmes royales (1 500 PO chacune)" }
+        ]
+      },
+      "Jewelry": {
+        "dice": "1d6",
+        "entries": [
+          { "min": 1, "max": 2, "fr": "Couronne impériale perdue (3 000 PO)" },
+          { "min": 3, "max": 4, "fr": "Collier des Étoiles en platine et diamants bleus (5 000 PO)" },
+          { "min": 5, "max": 5, "fr": "Anneau sceau d'un Seigneur Démon ou Archonte (7 500 PO)" },
+{ "min": 6, "max": 6, "fr": "Regalia complète d'un dieu-roi oublié (10 000 PO)" }
+]
+},
+"Gold object and/or gemstones": {
+"dice": "1d4",
+"entries": [
+{ "min": 1, "max": 1, "fr": "Autel portatif en or massif et diamants (4 000 PO)" },
+{ "min": 2, "max": 2, "fr": "Arche en or pur contenant 1d6 gemmes de 1 000 PO (total ~6 500 PO)" },
+{ "min": 3, "max": 3, "fr": "Char ou trône céleste en or et platine (8 000 PO)" },
+{ "min": 4, "max": 4, "fr": "Trésor mythique : statue d'or et gemmes d'une valeur de 12 000 PO" }
+]
+},
+"Art / high quality object": {
+"dice": "1d6",
+"entries": [
+{ "min": 1, "max": 2, "fr": "Bibliothèque arcanique complète de 1d6+2 grimoires (5 000 PO)" },
+{ "min": 3, "max": 4, "fr": "Tapisserie prophétique tissée de fils d'or et d'argent (6 000 PO)" },
+{ "min": 5, "max": 5, "fr": "Automate inactif d'une civilisation disparue (8 000 PO)" },
+{ "min": 6, "max": 6, "fr": "Relique historique majeure permettant de revendiquer un fief (10 000 PO)" }
+]
+},
+"Magical item": {
+"dice": "1d6",
+"entries": [
+{ "min": 1, "max": 2, "fr": "Arme +3 légendaire dotée d'une personnalité forte et de 2 pouvoirs majeurs" },
+{ "min": 3, "max": 4, "fr": "Bâton de puissance ou Grimoire contenant des sorts de niveau 4-5" },
+{ "min": 5, "max": 5, "fr": "Objet merveilleux légendaire (ex. : Tapis volant, Boule de cristal, Anneau de souhait mineur)" },
+{ "min": 6, "max": 6, "fr": "Artefact d'un Patron ou d'une Divinité (puissant mais exigeant une quête ou un tribut)" }
+]
+}
+}
+}
+}
