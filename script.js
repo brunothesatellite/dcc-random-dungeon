@@ -251,16 +251,24 @@ function resolveSpecialDetail(spec) {
   return parts.join(' → ');
 }
 
-export function generateNextRoom(partyLevel = 1, partySize = 4, entryDirection = null) {
+const SHAPE_KEYS = {
+  Rectangle: 'rect',
+  Circle: 'circle',
+  Triangle: 'triangle',
+  Cross: 'cross',
+  Pentagon: 'pentagon',
+  Hexagon: 'hexagon'
+};
+
+// Génère le socle d'une zone (sans ses issues) : élément, taille, forme,
+// atmosphère et contenu. Utilisé par le moteur spatial sur grille.
+export function generateZoneBase(partyLevel = 1, partySize = 4) {
   const level = Number.isFinite(Number(partyLevel))
     ? Math.min(9, Math.max(1, Number(partyLevel)))
     : 1;
   const sizePJ = Number.isFinite(Number(partySize))
     ? Math.min(8, Math.max(1, Number(partySize)))
     : 4;
-  const cameFrom = typeof entryDirection === 'string' && entryDirection.trim()
-    ? entryDirection.trim()
-    : null;
 
   const element = rollOnTable('dungeon_element');
   const isRoom = element.en === 'Room';
@@ -303,6 +311,28 @@ export function generateNextRoom(partyLevel = 1, partySize = 4, entryDirection =
     }
   }
 
+  return {
+    level,
+    partySize: sizePJ,
+    element: element.fr,
+    elementEn: element.en,
+    size: size.fr,
+    shape: shape ? shape.fr : 'Linéaire',
+    shapeKey: shape ? (SHAPE_KEYS[shape.en] || 'rect') : 'line',
+    atmosphere: sound ? `${atmosphere.fr} (${sound.fr})` : atmosphere.fr,
+    contents,
+    contentRolls: iterations
+  };
+}
+
+export function generateNextRoom(partyLevel = 1, partySize = 4, entryDirection = null) {
+  const base = generateZoneBase(partyLevel, partySize);
+  const { level, partySize: sizePJ } = base;
+  const cameFrom = typeof entryDirection === 'string' && entryDirection.trim()
+    ? entryDirection.trim()
+    : null;
+
+  const isRoom = base.elementEn === 'Room';
   const exitRolls = isRoom ? 2 : 1;
   const exits = [];
   for (let i = 0; i < exitRolls; i++) {
@@ -348,12 +378,14 @@ export function generateNextRoom(partyLevel = 1, partySize = 4, entryDirection =
   }
 
   return {
-    element: element.fr,
-    size: size.fr,
-    shape: shape ? shape.fr : 'Linéaire',
-    atmosphere: sound ? `${atmosphere.fr} (${sound.fr})` : atmosphere.fr,
-    contents,
-    contentRolls: iterations,
+    element: base.element,
+    elementEn: base.elementEn,
+    size: base.size,
+    shape: base.shape,
+    shapeKey: base.shapeKey,
+    atmosphere: base.atmosphere,
+    contents: base.contents,
+    contentRolls: base.contentRolls,
     entry: isRoom ? cameFrom : null,
     exits
   };
